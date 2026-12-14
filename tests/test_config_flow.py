@@ -143,15 +143,19 @@ async def test_direct_invalid_url(hass: HomeAssistant) -> None:
 
 
 async def test_cycle_not_offered_and_duplicate(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
-    """A cycle missing from the tariff is rejected; the same tariff+cycle twice aborts."""
+    """A cycle missing from the tariff or not offered is rejected; the same tariff+cycle twice aborts."""
     tariffs = load("tariffs.json")
-    tariffs["tariffs"][3]["cycles"] = ["simples"]
+    tariffs["tariffs"][3]["cycles"] = ["simples", "bi-diario"]
+    # bi-diario is listed but not sold (catalogue `cycles_not_offered`, as for MEO tri and Goldenergy bi/tri)
+    tariffs["tariffs"][3]["cycles_not_offered"] = {"bi-diario": "Only the simples option is offered."}
     aioclient_mock.get(f"{BASE}/v1/tariffs", json=tariffs)
     MockConfigEntry(domain=DOMAIN, unique_id=f"{TARIFF}_simples").add_to_hass(hass)
     result = await _start(hass, MODE_DIRECT)
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_BASE_URL: BASE, "api_key": "k"})
     choice = {CONF_TARIFF: TARIFF, CONF_INCLUDE_VAT: True, CONF_WINDOW_HOURS: 2}
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {**choice, CONF_CYCLE: "tri-diario"})
+    assert result["errors"] == {CONF_CYCLE: "cycle_not_offered"}
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {**choice, CONF_CYCLE: "bi-diario"})
     assert result["errors"] == {CONF_CYCLE: "cycle_not_offered"}
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {**choice, CONF_CYCLE: "simples"})
     assert result["type"] is FlowResultType.ABORT and result["reason"] == "already_configured"

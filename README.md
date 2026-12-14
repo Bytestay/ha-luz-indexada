@@ -35,7 +35,7 @@ Each price is OMIE + losses + supplier terms + network tariff (TAR) + IEC, per t
 - English and Portuguese (pt-PT).
 
 **Supported tariffs** come from the API's catalogue, so new ones appear without updating the integration. Today
-there are ten:
+there are twenty:
 
 - Coopérnico ÚNICO
 - G9 Smart Dynamic
@@ -47,14 +47,21 @@ there are ten:
 - EZU Indexada
 - MEO Energia Tarifa Dinâmica
 - Plenitude Tendência
+- Audax TOP T0, T1, T2, T3 and T4 Indexado
+- Goldenergy Tarifário Dinâmico, Index 04/25 and Index 100% Online
+- Luzigás Plano Luz Dinâmico Poupança +
+- Iberdrola Plano Simples Indexado Dinâmico Online
 
-Each comes with the simple, two-rate and three-rate cycles (daily or weekly) its supplier sells up to 20,7 kVA.
+Each comes with the simple, two-rate and three-rate cycles (daily or weekly) its supplier sells up to 20,7 kVA
+(Goldenergy and Iberdrola sell the simple cycle only).
 
 Some tariffs are marked **estimate** (in the setup list and in the `status` / `estimate` attributes):
 
 - when the supplier's ficha only gives indicative values;
-- Alfa, EZU, MEO and Plenitude, because they include REN's system costs, which REN publishes about two days late:
-  their prices for today and tomorrow use a forecast.
+- Alfa, EZU, MEO, Plenitude and Audax, because they include REN's system costs, which REN publishes about two days
+  late: their prices for today and tomorrow use a forecast;
+- Goldenergy, Luzigás and Iberdrola, because a term is unconfirmed or the ficha leaves something open (for the
+  Goldenergy Index tariffs, the bill uses the month's average market price, not each quarter-hour).
 
 ## Installation
 

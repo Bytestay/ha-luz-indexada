@@ -187,7 +187,8 @@ class LuzConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             tariff = by_id[user_input[CONF_TARIFF]]
             cycle = user_input[CONF_CYCLE]
-            if cycle not in (tariff.get("cycles") or CYCLES):
+            # `cycles_not_offered`: cycles the catalogue lists but the supplier doesn't sell (MEO tri, Goldenergy bi/tri)
+            if cycle not in (tariff.get("cycles") or CYCLES) or cycle in (tariff.get("cycles_not_offered") or {}):
                 errors[CONF_CYCLE] = "cycle_not_offered"
             else:
                 await self.async_set_unique_id(f"{tariff['id']}_{cycle}")
