@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/Bytestay/ha-luz-indexada/compare/v0.4.1...v0.4.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* reject cycles the supplier does not offer in the setup flow ([#10](https://github.com/Bytestay/ha-luz-indexada/issues/10)) ([eaa4198](https://github.com/Bytestay/ha-luz-indexada/commit/eaa4198bdba533d0533d9693b3828bb07ab9c83c))
+
 ## [0.4.1](https://github.com/Bytestay/ha-luz-indexada/compare/v0.4.0...v0.4.1) (2026-11-19)
 
 
